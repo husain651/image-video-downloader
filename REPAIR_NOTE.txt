@@ -1,0 +1,5 @@
+This repaired package replaces the corrupted local script. Extract the ZIP into a new folder and run the included Python file. Do not paste the script through a rich-text/code editor that may insert placeholder text such as 'Use code with caution.'.
+
+Additional fix: imported the standard-library sys module required by the gallery-dl fallback.
+
+Added an Image format dropdown (Original, PNG, JPG/JPEG, WEBP). Newly downloaded image files are converted with Pillow; video files remain unchanged. PNG is the default selection.

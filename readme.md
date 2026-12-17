@@ -1,255 +1,61 @@
 # Social Media Image & Video Downloader
 
-A Python desktop application for downloading images and videos from supported Instagram and Facebook URLs. It includes image format conversion, download organization, history and batch download management.
+A Windows desktop GUI for downloading accessible photos, carousel items, and videos from individual Instagram/Facebook URLs, and for scanning a Facebook Saved collection.
 
 ## Features
+- Individual Instagram post, carousel, and Reel URLs
+- Individual Facebook photo, video, and Reel URLs
+- Facebook Saved collection scanning
+- Opens the supplied URL in a separate Chrome profile
+- Sign in manually in Chrome; the app does not ask for your password
+- Choose a destination folder with **Browse**
+- Download accessible images and videos using yt-dlp
 
-### Downloading
-- Download supported Instagram posts, carousels and Reels.
-- Download supported Facebook photos and videos.
-- Add multiple URLs to the download queue.
-- Process queued downloads.
-- Retry failed downloads.
-- Use `yt-dlp` for supported media extraction.
-- Use `gallery-dl` as a fallback for supported image posts.
+## Install and run
 
-### Image Format Options
-Choose your preferred image format:
+Requirements: Windows, Python 3.8+, Google Chrome.
 
-- PNG
-- JPG
-- JPEG
-- WEBP
-- Original format
-
-Images are converted after downloading when necessary. Conversion cannot restore quality lost during original compression.
-
-Videos remain in their original supported video formats.
-
-### File Organization
-Organize downloaded content into folders:
-
-```text
-Downloads/
-├── Instagram/
-│   ├── Images/
-│   ├── Videos/
-│   └── Other/
-│
-└── Facebook/
-    ├── Images/
-    ├── Videos/
-    └── Other/
+```powershell
+python -m pip install -r requirements.txt
+python facebook_saved_batch_gui.py
 ```
 
-You can also choose your own destination folder.
+## How to use
+1. Paste an Instagram post/Reel URL, Facebook photo/video URL, or Facebook Saved collection URL.
+2. Click **Open URL in Chrome**. The app opens the supplied URL in a separate Chrome profile.
+3. Sign in to Instagram or Facebook manually if prompted.
+4. For a Facebook Saved collection, return to the app and click **Scan collection**. It scrolls the page and collects supported media links. Review or edit the links if needed.
+5. Choose the destination folder using **Browse**.
+6. Click **Download photos & videos**. For an individual supported Instagram/Facebook URL, paste it in the URL field and download directly without scanning.
 
-### Download History
-- Keep a record of completed and failed downloads.
-- View previously processed URLs.
-- Export download history to CSV.
-- Retry failed downloads.
+## Notes
+- Instagram carousel posts may contain multiple media items; yt-dlp is configured to process playlist entries.
+- Download availability depends on account access, platform restrictions, and yt-dlp extractor support.
+- Scanning currently targets Facebook Saved collections. Instagram individual post/Reel URLs are supported directly; Instagram Saved collections are not scanned in this version.
+- Keep the dedicated Chrome window open while downloading so the app can read its authentication cookies.
+- Only download content you own or have permission to save. The app does not bypass privacy controls or access restrictions.
+- Platform terms and copyright rules may apply.
 
-### Additional Features
-- Duplicate URL detection.
-- Saved application settings.
-- Completion notifications.
-- Dedicated Chrome profile for manual sign-in.
-- Open the output folder directly.
 
----
+### Image output formats
+Choose Original, PNG, JPG/JPEG, or WEBP in the Image format dropdown. The selected format is applied to newly downloaded image files; video files are not converted. PNG is selected by default. Install dependencies with `py -m pip install --upgrade -r requirements.txt`.
 
-## Requirements
+## Safe upgrade features
 
-- Windows 10 or Windows 11
-- Python 3.10 or newer
-- Google Chrome
-- Internet connection
+- Multi-URL queue: paste one supported post URL per line in the links box; duplicates within the list are removed.
+- Download history is stored locally in `~/.social_media_downloader/history.json` (Windows: your user home folder) and can be viewed or exported to CSV.
+- Optional duplicate detection skips URLs already recorded as successful. Turn it off to download the same URL again.
+- Failed URLs can be loaded back into the links box for another attempt.
+- Optional organization sorts newly downloaded files into `Instagram` / `Facebook`, then `Images` / `Videos` / `Other` subfolders.
+- Output folder, quality, image format and preference toggles are saved locally and restored next time.
+- Open save folder and completion notification controls are included.
 
-The application uses:
+## Tests
 
-- Python
-- yt-dlp
-- gallery-dl
-- Selenium
-- Pillow
+Run the local helper tests with:
 
-Dependencies are installed through `requirements.txt`.
-
----
-
-## Installation
-
-### 1. Install Python
-
-Download Python from:
-
-https://www.python.org/downloads/
-
-During installation, enable **Add Python to PATH**.
-
-### 2. Extract the project
-
-Extract the ZIP file into a folder, for example:
-
-```text
-C:\Users\YourName\Desktop\SocialDownloader
+```bash
+py -m unittest discover -s tests -v
 ```
 
-### 3. Open Command Prompt
-
-Open the extracted project folder, click the address bar, type `cmd`, and press Enter.
-
-### 4. Install dependencies
-
-Run:
-
-```cmd
-py -m pip install --upgrade -r requirements.txt
-```
-
-### 5. Start the application
-
-Run:
-
-```cmd
-py facebook_saved_batch_gui.py
-```
-
----
-
-## How to Use
-
-### Download an Individual Post
-
-1. Start the application.
-2. Paste a supported Instagram or Facebook URL.
-3. Select your destination folder.
-4. Choose your preferred image format.
-5. Start the download.
-6. Wait for the completion message.
-
-### Download Multiple URLs
-
-1. Add your URLs to the download queue.
-2. Check that the URLs are correct.
-3. Start processing the queue.
-4. Monitor the download results.
-5. Review failed downloads and retry when appropriate.
-
-### Instagram Sign-In
-
-The application uses a dedicated Chrome profile.
-
-1. Allow Chrome to open.
-2. Sign in manually if Instagram requests it.
-3. Return to the downloader.
-4. Let the download process finish.
-
-This profile is separate from your normal Chrome profile.
-
----
-
-## Troubleshooting
-
-### Python is not recognized
-
-Try:
-
-```cmd
-py --version
-```
-
-If this fails, reinstall Python and enable Add Python to PATH.
-
-### Missing Python packages
-
-Run:
-
-```cmd
-py -m pip install --upgrade -r requirements.txt
-```
-
-### No video formats found
-
-Some Instagram posts contain images rather than videos.
-
-The application can attempt to use `gallery-dl` as a fallback for supported image posts.
-
-### Instagram login required
-
-Open the dedicated Chrome profile and sign in manually if prompted.
-
-### Download failed
-
-Check:
-
-- Your internet connection.
-- Whether the URL is valid.
-- Whether the content is accessible to your account.
-- Whether the required dependencies are installed.
-
-Some platforms may change their systems, which can temporarily affect download compatibility.
-
-### Images downloaded in the wrong format
-
-Check the Image Format setting before starting the download.
-
-If you choose Original, the original downloaded format is retained.
-
----
-
-## Project Structure
-
-```text
-SocialDownloader/
-│
-├── facebook_saved_batch_gui.py
-├── requirements.txt
-├── README.md
-│
-├── tests/
-│
-└── Other application files
-```
-
-The exact project structure may vary by release.
-
----
-
-## Updating
-
-Before installing an updated version:
-
-1. Close the application.
-2. Back up your existing project folder.
-3. Extract the new version into a separate folder.
-4. Install updated dependencies:
-
-```cmd
-py -m pip install --upgrade -r requirements.txt
-```
-
-5. Run the application again.
-
----
-
-## Privacy and Responsible Use
-
-- Only download content you own or have permission to save.
-- Respect copyright and platform terms.
-- Do not attempt to bypass private-account restrictions.
-- Sign in only through the application's dedicated Chrome profile.
-- Keep your browser session and cookies private.
-
----
-
-## Disclaimer
-
-This project is provided for personal and educational use. Instagram and Facebook may change their systems, which can affect download compatibility.
-
-This application is not affiliated with, endorsed by, or officially connected to Instagram, Facebook or Meta.
-
-## License
-
-Add your chosen license before distributing this project publicly.
+These tests check URL classification, image conversion and file organization. They do not test live Instagram/Facebook access; platform extraction can change independently of the app.
